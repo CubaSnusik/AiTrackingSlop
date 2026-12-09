@@ -1,0 +1,6 @@
+opencv-python
+mediapipe
+numpy
+pillow
+pygrabber
+onnxruntime-gpu[cuda,cudnn]
