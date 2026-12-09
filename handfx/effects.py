@@ -117,6 +117,20 @@ def fx_ascii(roi, mask, c, t, k, origin=(0, 0)):
     return out[oy:oy + h, ox:ox + w]
 
 
+def fx_pixel(roi, mask, c, t, k, origin=(0, 0)):
+    """Пикселизация: каждый блок — средний цвет. Сетка привязана к кадру
+    (origin — где кусок лежит в кадре), поэтому блоки не "плывут" за рамкой."""
+    b = int(np.clip(round(16 * k), 3, 64))
+    h, w = roi.shape[:2]
+    ox, oy = origin[0] % b, origin[1] % b
+    gw, gh = -(-(w + ox) // b), -(-(h + oy) // b)
+    # добиваем до целого числа блоков, чтобы каждый блок = ровно b x b пикселей кадра
+    src = cv2.copyMakeBorder(roi, oy, gh * b - h - oy, ox, gw * b - w - ox, cv2.BORDER_REPLICATE)
+    small = cv2.resize(src, (gw, gh), interpolation=cv2.INTER_AREA)
+    big = cv2.resize(small, (gw * b, gh * b), interpolation=cv2.INTER_NEAREST)
+    return big[oy:oy + h, ox:ox + w]
+
+
 def blur_img(img, sigma):
     """Быстрый сильный блюр: уменьшаем в 4 раза, размываем, увеличиваем обратно."""
     h, w = img.shape[:2]
@@ -231,7 +245,9 @@ def fx_grayscale(roi, mask, c, t, k):
 
 # порядок совпадает с config.EFFECTS (Anime и Image рисуются отдельно, не через этот список)
 EFFECT_FUNCS = [fx_blur, fx_liquid_glass, fx_prism, fx_warp, fx_negative, fx_grayscale, fx_neon,
-                fx_ascii]
+                fx_ascii, fx_pixel]
+# эффекты с сеткой, привязанной к кадру: им нужно знать, где кусок лежит в кадре
+_GRID_FX = (fx_ascii, fx_pixel)
 
 
 def apply_effect(frame, poly, effect_idx, strength, t):
@@ -249,7 +265,7 @@ def apply_effect(frame, poly, effect_idx, strength, t):
     cv2.fillPoly(mask, [local], 255)
     c = local.mean(axis=0).astype(np.float32)
     fn = EFFECT_FUNCS[effect_idx]
-    if fn is fx_ascii:
+    if fn in _GRID_FX:
         out = fn(roi, mask, c, t, strength, origin=(x0, y0))
     else:
         out = fn(roi, mask, c, t, strength)

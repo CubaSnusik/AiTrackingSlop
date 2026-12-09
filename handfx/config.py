@@ -41,7 +41,8 @@ GRAB_REACH = 1.5       # схватить можно, если щипок бли
 CAM_W, CAM_H, CAM_FPS = 1280, 720, 30
 
 # ---- эффекты
-EFFECTS = ["Blur", "Liquid Glass", "Prism", "Warp", "Negative", "B&W", "Neon", "ASCII", "Anime", "Image"]
+EFFECTS = ["Blur", "Liquid Glass", "Prism", "Warp", "Negative", "B&W", "Neon", "ASCII", "Pixel", "Anime",
+           "Image"]
 ANIME_EFFECT = EFFECTS.index("Anime")   # нейросеть AnimeGAN на видеокарте
 IMAGE_EFFECT = EFFECTS.index("Image")   # не фильтр, а наложение картинки (PNG) на фигуру
 IMAGE_MAX_SIDE = 1280                   # большие картинки уменьшаем при загрузке

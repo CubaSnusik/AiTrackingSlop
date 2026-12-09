@@ -5,7 +5,7 @@
 Рамку можно растягивать, крутить и перекручивать движением рук.
 
 Эффекты: Blur, Liquid Glass, Prism, Warp, Negative, B&W, Neon (псевдо-тепловизор),
-ASCII (картинка из цветных символов),
+ASCII (картинка из цветных символов), Pixel (пикселизация),
 Anime (нейросеть AnimeGANv2/v3 на видеокарте + рисовка контурами),
 Image (PNG натягивается на рамку).
 
@@ -25,7 +25,7 @@ handfx/
   camera.py        — камеры: список, подбор режима, чтение в потоке
   hands.py         — распознавание рук (MediaPipe), жесты, сглаживание
   geometry.py      — геометрия рамки
-  effects.py       — эффекты Blur … Neon, ASCII
+  effects.py       — эффекты Blur … Neon, ASCII, Pixel
   anime.py         — аниме-эффект (AnimeGAN на GPU + рисовка)
   overlay.py       — PNG-картинки на рамке
   engine.py        — главный цикл обработки (фоновый поток)

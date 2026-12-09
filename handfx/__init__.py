@@ -5,7 +5,7 @@
   camera    — камеры: список, подбор режима, чтение в потоке
   hands     — распознавание рук, жесты, сглаживание
   geometry  — геометрия рамки
-  effects   — эффекты (Blur, Liquid Glass, Prism, Warp, Negative, B&W, Neon, ASCII)
+  effects   — эффекты (Blur, Liquid Glass, Prism, Warp, Negative, B&W, Neon, ASCII, Pixel)
   anime     — аниме-эффект (AnimeGAN на видеокарте + рисовка)
   overlay   — PNG-картинки на рамке
   engine    — главный цикл обработки (фоновый поток)
